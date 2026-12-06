@@ -6,119 +6,169 @@
   <title>台北捷運深度遊 - 探索城市文化與古蹟</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
-    body { background-color: #f4f6f9; color: #333; line-height: 1.6; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
+body { background-color: #f4f6f9; color: #333; line-height: 1.6; overflow-x: hidden; }
 
-    /* 頂部導覽列 */
-    header {
-      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-      color: white;
-      padding: 1.4rem 2rem;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    }
-    .header-content { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .logo h1 { font-size: 1.6rem; letter-spacing: 1px; }
-    .logo p { font-size: 0.9rem; opacity: 0.85; }
-    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; }
-    nav a { color: white; text-decoration: none; font-weight: bold; transition: opacity 0.2s; }
-    nav a:hover { opacity: 0.8; }
-    .nav-game-btn {
-      background: #f8b61c;
-      color: #1e293b !important;
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(248, 182, 28, 0.4);
-      transition: transform 0.15s !important;
-    }
-    .nav-game-btn:hover { transform: translateY(-2px); opacity: 1 !important; }
+/* 頂部導覽列 */
+header {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+  padding: 1.4rem 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.header-content { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.logo h1 { font-size: 1.6rem; letter-spacing: 1px; }
+.logo p { font-size: 0.9rem; opacity: 0.85; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; }
+nav a { color: white; text-decoration: none; font-weight: bold; transition: opacity 0.2s; }
+nav a:hover { opacity: 0.8; }
+.nav-game-btn {
+  background: #f8b61c;
+  color: #1e293b !important;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(248, 182, 28, 0.4);
+  transition: transform 0.15s !important;
+}
+.nav-game-btn:hover { transform: translateY(-2px); opacity: 1 !important; }
 
-    /* 車廂 LED 動態跑馬燈 */
-    .mrt-led-bar {
-      background: #111827;
-      border-bottom: 3px solid #374151;
-      padding: 0.5rem 1rem;
-    }
-    .mrt-led-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 0.8rem; }
-    .led-badge { background: #008659; color: #fff; font-size: 0.78rem; font-weight: bold; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
-    .led-screen { flex: 1; background: #090d16; border: 1px solid #1f2937; border-radius: 6px; padding: 0.3rem 0.8rem; overflow: hidden; cursor: pointer; }
-    .led-marquee {
-      display: inline-block; white-space: nowrap; color: #fbbf24;
-      font-family: "Consolas", "Microsoft JhengHei", monospace; font-weight: bold; font-size: 0.92rem; letter-spacing: 1.5px;
-      animation: ledScroll 18s linear infinite;
-    }
-    @keyframes ledScroll { 0% { transform: translateX(65%); } 100% { transform: translateX(-100%); } }
+/* 車廂 LED 動態跑馬燈 */
+.mrt-led-bar {
+  background: #111827;
+  border-bottom: 3px solid #374151;
+  padding: 0.5rem 1rem;
+}
+.mrt-led-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 0.8rem; }
+.led-badge { background: #008659; color: #fff; font-size: 0.78rem; font-weight: bold; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
+.led-screen { flex: 1; background: #090d16; border: 1px solid #1f2937; border-radius: 6px; padding: 0.3rem 0.8rem; overflow: hidden; cursor: pointer; }
+.led-marquee {
+  display: inline-block; white-space: nowrap; color: #fbbf24;
+  font-family: "Consolas", "Microsoft JhengHei", monospace; font-weight: bold; font-size: 0.92rem; letter-spacing: 1.5px;
+  animation: ledScroll 18s linear infinite;
+}
+@keyframes ledScroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-    /* 主要容器：維持組員原本的左右雙欄排版 */
-    .container {
-      max-width: 1280px;
-      margin: 1.5rem auto;
-      padding: 0 1rem;
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 1.5rem;
-    }
+/* 主要容器 */
+.container {
+  max-width: 1280px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+}
 
-    .left-column { display: flex; flex-direction: column; gap: 1.5rem; }
-    .map-card { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-    #map { height: 480px; width: 100%; border-radius: 8px; z-index: 1; }
+.left-column { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.map-card { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+#map { height: 480px; width: 100%; border-radius: 8px; z-index: 1; }
 
-    /* 捷運冷知識 3D 翻翻卡 */
-    .trivia-flip-wrapper { perspective: 1000px; min-height: 145px; cursor: pointer; }
-    .trivia-flip-card { width: 100%; height: 100%; min-height: 145px; position: relative; transition: transform 0.6s; transform-style: preserve-3d; }
-    .trivia-flip-wrapper.flipped .trivia-flip-card { transform: rotateY(180deg); }
-    .trivia-face {
-      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px; padding: 1.15rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .trivia-front { background: #fff9e6; border-left: 5px solid #f8b61c; }
-    .trivia-back { background: #1e3c72; color: white; transform: rotateY(180deg); border-left: 5px solid #38bdf8; }
-    .trivia-q { font-size: 1rem; font-weight: bold; color: #b7791f; margin: 0.35rem 0; }
-    .trivia-a { font-size: 0.9rem; line-height: 1.5; color: #f8fafc; }
-    .trivia-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; opacity: 0.85; }
-    .next-trivia-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: inherit; padding: 2px 9px; border-radius: 5px; cursor: pointer; }
-    .trivia-front .next-trivia-btn { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+/* 捷運冷知識 3D 翻翻卡 */
+.trivia-flip-wrapper { perspective: 1000px; height: 155px; cursor: pointer; }
+.trivia-flip-card { width: 100%; height: 100%; position: relative; transition: transform 0.6s; transform-style: preserve-3d; }
+.trivia-flip-wrapper.flipped .trivia-flip-card { transform: rotateY(180deg); }
+.trivia-face {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px; padding: 1.15rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;
+}
+.trivia-front { background: #fff9e6; border-left: 5px solid #f8b61c; }
+.trivia-back { background: #1e3c72; color: white; transform: rotateY(180deg); border-left: 5px solid #38bdf8; }
+.trivia-q { font-size: 1rem; font-weight: bold; color: #b7791f; margin: 0.35rem 0; }
+.trivia-a { font-size: 0.9rem; line-height: 1.5; color: #f8fafc; }
+.trivia-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; opacity: 0.85; }
+.next-trivia-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: inherit; padding: 4px 10px; border-radius: 5px; cursor: pointer; }
+.trivia-front .next-trivia-btn { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 
-    /* 右側區塊：完全維持組員原版 */
-    .right-column { display: flex; flex-direction: column; gap: 1rem; }
-    .control-panel { background: white; border-radius: 12px; padding: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-    .control-panel h2 { font-size: 1.15rem; margin-bottom: 0.8rem; color: #1e3c72; }
-    .select-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
-    select { width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; background-color: #fafafa; cursor: pointer; }
+/* 右側區塊 */
+.right-column { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.control-panel { background: white; border-radius: 12px; padding: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.control-panel h2 { font-size: 1.15rem; margin-bottom: 0.8rem; color: #1e3c72; }
+.select-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; background-color: #fafafa; cursor: pointer; }
 
-    .filter-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .filter-btn { padding: 0.4rem 0.9rem; border: 1px solid #2a5298; background: white; color: #2a5298; border-radius: 20px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
-    .filter-btn.active, .filter-btn:hover { background: #2a5298; color: white; }
+.filter-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.filter-btn { padding: 0.45rem 0.95rem; border: 1px solid #2a5298; background: white; color: #2a5298; border-radius: 20px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; white-space: nowrap; }
+.filter-btn.active, .filter-btn:hover { background: #2a5298; color: white; }
 
-    .station-list { display: flex; flex-direction: column; gap: 1.05rem; max-height: 560px; overflow-y: auto; padding: 0.25rem 0.4rem 0.5rem 0.1rem; }
-    .station-card { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); border: 1px solid #eef2f6; border-left: 5px solid #ccc; transition: transform 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
-    .station-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
-    .card-top { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; }
-    .card-img { width: 78px; height: 78px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
-    .card-info { flex: 1; min-width: 0; }
-    .line-badge { display: inline-block; color: white; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; font-weight: 600; }
-    .card-info h3 { font-size: 1.05rem; line-height: 1.3; margin-bottom: 2px; color: #1e293b; }
-    .attraction-title { font-weight: 600; color: #2a5298; font-size: 0.86rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.station-list { display: flex; flex-direction: column; gap: 1.05rem; max-height: 560px; overflow-y: auto; padding: 0.25rem 0.4rem 0.5rem 0.1rem; }
+.station-card { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); border: 1px solid #eef2f6; border-left: 5px solid #ccc; transition: transform 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
+.station-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
+.card-top { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; }
+.card-img { width: 78px; height: 78px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.card-info { flex: 1; min-width: 0; }
+.line-badge { display: inline-block; color: white; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; font-weight: 600; }
+.card-info h3 { font-size: 1.05rem; line-height: 1.3; margin-bottom: 2px; color: #1e293b; }
+.attraction-title { font-weight: 600; color: #2a5298; font-size: 0.86rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    @media (max-width: 900px) {
-      .container { grid-template-columns: 1fr; }
-      #map { height: 350px; }
-      .station-list { max-height: none; }
-    }
+/* Modal */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 9999; justify-content: center; align-items: center; padding: 1rem; }
+.modal-overlay.show { display: flex; }
+.modal-content { background: white; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; border-radius: 14px; position: relative; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); }
+.modal-close { position: sticky; top: 12px; float: right; margin: 12px 14px 0 0; width: 36px; height: 36px; border: none; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: white; font-size: 1.3rem; cursor: pointer; z-index: 2; }
+.modal-hero-img { width: 100%; height: 260px; object-fit: cover; display: block; }
+.modal-body { padding: 1.5rem; }
+.modal-body h2 { margin: 0.4rem 0; font-size: 1.5rem; }
+.modal-section { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid #e5e7eb; }
+.modal-section p { white-space: pre-line; }
+.modal-section h4 { color: #1e3c72; margin-bottom: 0.35rem; }
+.modal-source { margin-top: 1.2rem; padding-top: 0.7rem; border-top: 1px dashed #e5e7eb; font-size: 0.78rem; color: #6b7280; }
+.tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.tag { background: #eef2ff; color: #2a5298; font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; }
 
-    /* Modal */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 9999; justify-content: center; align-items: center; padding: 1rem; }
-    .modal-overlay.show { display: flex; }
-    .modal-content { background: white; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; border-radius: 14px; position: relative; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); }
-    .modal-close { position: sticky; top: 12px; float: right; margin: 12px 14px 0 0; width: 36px; height: 36px; border: none; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: white; font-size: 1.3rem; cursor: pointer; z-index: 2; }
-    .modal-hero-img { width: 100%; height: 260px; object-fit: cover; display: block; }
-    .modal-body { padding: 1.5rem; }
-    .modal-body h2 { margin: 0.4rem 0; font-size: 1.5rem; }
-    .modal-section { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid #e5e7eb; }
-    .modal-section p { white-space: pre-line; }
-    .modal-section h4 { color: #1e3c72; margin-bottom: 0.35rem; }
-    .modal-source { margin-top: 1.2rem; padding-top: 0.7rem; border-top: 1px dashed #e5e7eb; font-size: 0.78rem; color: #6b7280; }
-    .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
-    .tag { background: #eef2ff; color: #2a5298; font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; }
+/* ================= RWD 斷點設定 ================= */
+
+/* 平板與小筆電 (900px 以下) */
+@media (max-width: 900px) {
+  .container { grid-template-columns: 1fr; margin: 1rem auto; gap: 1rem; }
+  #map { height: 340px; }
+  .station-list { max-height: none; padding-right: 0; }
+}
+
+/* 手機版 (600px 以下) */
+@media (max-width: 600px) {
+  header { padding: 1rem; }
+  .logo h1 { font-size: 1.35rem; }
+  .logo p { font-size: 0.82rem; }
+  nav { gap: 0.8rem; width: 100%; justify-content: space-between; font-size: 0.9rem; }
+  .nav-game-btn { padding: 0.38rem 0.85rem; font-size: 0.85rem; }
+
+  .mrt-led-bar { padding: 0.4rem 0.6rem; }
+  .led-badge { font-size: 0.72rem; padding: 2px 7px; }
+  .led-marquee { font-size: 0.84rem; }
+
+  .map-card { padding: 0.6rem; }
+  #map { height: 270px; }
+
+  /* 翻翻卡在手機上拉高，避免文字折行溢出 */
+  .trivia-flip-wrapper { height: 195px; }
+  .trivia-face { padding: 0.95rem; }
+  .trivia-q { font-size: 0.95rem; }
+  .trivia-a { font-size: 0.85rem; }
+
+  /* 下拉選單改為上下單欄排列 */
+  .control-panel { padding: 1rem; }
+  .select-group { grid-template-columns: 1fr; gap: 0.6rem; }
+
+  /* 分類按鈕改為橫向滑動，節省垂直空間 */
+  .filter-buttons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-buttons::-webkit-scrollbar { display: none; }
+
+  /* 卡片圖片稍微縮小讓文字區更寬敞 */
+  .card-top { padding: 0.75rem; gap: 0.75rem; }
+  .card-img { width: 66px; height: 66px; }
+  .card-info h3 { font-size: 1rem; }
+  .attraction-title { font-size: 0.82rem; }
+
+  /* 彈窗適配手機螢幕 */
+  .modal-overlay { padding: 0.6rem; }
+  .modal-hero-img { height: 190px; }
+  .modal-body { padding: 1.1rem; }
+  .modal-body h2 { font-size: 1.3rem; }
+}
   </style>
 </head>
 <body>
