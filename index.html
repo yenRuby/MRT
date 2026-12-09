@@ -126,10 +126,30 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
 /* 手機版 (600px 以下) */
 @media (max-width: 600px) {
   header { padding: 1rem; }
-  .logo h1 { font-size: 1.35rem; }
-  .logo p { font-size: 0.82rem; }
-  nav { gap: 0.8rem; width: 100%; justify-content: space-between; font-size: 0.9rem; }
-  .nav-game-btn { padding: 0.38rem 0.85rem; font-size: 0.85rem; }
+  .header-content { position: relative; gap: 0.7rem; }
+  .logo { width: 100%; }
+  .logo h1 {
+    font-size: clamp(1.1rem, 4.8vw, 1.35rem);
+    letter-spacing: 0.5px;
+    padding-right: 128px;
+    line-height: 1.35;
+  }
+  .logo p { font-size: 0.82rem; margin-top: 0.25rem; }
+  nav {
+    gap: 1.8rem;
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 0.9rem;
+  }
+  .nav-game-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0.34rem 0.72rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .nav-game-icon, .nav-game-space { display: none; }
 
   .mrt-led-bar { padding: 0.4rem 0.6rem; }
   .led-badge { font-size: 0.72rem; padding: 2px 7px; }
@@ -184,7 +204,7 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
         <a href="#stations-section">精選站點</a>
         <a href="#trivia-section">捷運冷知識</a>
         <!-- 獨立開新分頁遊玩街機小遊戲 -->
-        <a href="game.html" target="_blank" class="nav-game-btn">🎮 北捷街機遊樂場 ↗</a>
+        <a href="game.html" target="_blank" class="nav-game-btn"><span class="nav-game-icon">🎮 </span>北捷街機遊樂場<span class="nav-game-space"> </span>↗</a>
       </nav>
     </div>
   </header>
@@ -273,9 +293,21 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
   <script src="data.js"></script>
   <script>
     const map = L.map('map').setView([25.042, 121.515], 13);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri' }).addTo(map);
+  // Esri 極簡淺灰底圖（穩定、免 API Key）
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 16
+    }).addTo(map);
 
-    let markers = {}, currentLine = "ALL", currentStation = "ALL", currentCategory = "ALL";
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16
+    }).addTo(map);    
+    
+    // 建立專屬路線圖層容器，確保路線永遠位於站點圓點 (overlayPane zIndex: 400) 下方
+    map.createPane('routeLinesPane');
+    map.getPane('routeLinesPane').style.zIndex = 350;
+
+    let markers = {}, polylines = {}, currentLine = "ALL", currentStation = "ALL", currentCategory = "ALL";
     const lineAudioMap = { "R": "audio/淡水信義線.mp3", "G": "audio/松山新店線.mp3", "BL": "audio/板南線.mp3", "O": "audio/中和新蘆線.mp3" };
     const linePlayer = new Audio(); linePlayer.loop = true; let currentPlayingLine = "";
 
@@ -337,6 +369,49 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
 
     const lineSelect = document.getElementById('lineSelect'), stationSelect = document.getElementById('stationSelect');
     mrtLines.forEach(line => { const opt = document.createElement('option'); opt.value = line.id; opt.textContent = line.name; lineSelect.appendChild(opt); });
+
+    function getPolylineStyle(lineId, selectedLine) {
+      if (selectedLine === "ALL") return { opacity: 0.85, weight: 5 };
+      return selectedLine === lineId ? { opacity: 1, weight: 7 } : { opacity: 0.18, weight: 4 };
+    }
+
+    function updateLinePolylines(selectedLine) {
+      Object.entries(polylines).forEach(([lineId, polyline]) => {
+        polyline.setStyle(getPolylineStyle(lineId, selectedLine));
+      });
+      if (selectedLine !== "ALL" && polylines[selectedLine]) {
+        polylines[selectedLine].bringToFront();
+      }
+    }
+
+    // 繪製各捷運路線完整營運軌跡連線（讀取 data.js 中的 mrtRoutePaths）
+    mrtLines.forEach(line => {
+      const routePath = typeof mrtRoutePaths !== 'undefined' ? mrtRoutePaths[line.id] : null;
+      if (!routePath || !routePath.length) return;
+
+      const featuredCount = mrtStations.filter(st => st.lineId === line.id).length;
+      const polyline = L.polyline(routePath, {
+        pane: 'routeLinesPane',
+        color: line.color,
+        weight: 5,
+        opacity: 0.85,
+        lineJoin: 'round',
+        lineCap: 'round'
+      }).addTo(map);
+
+      polyline.bindTooltip(`<span style="font-weight:bold; color:${line.color};">🚇 ${line.name}</span>`, { sticky: true });
+      polyline.bindPopup(`<div style="font-weight:bold; color:${line.color}; font-size:14px;">🚇 ${line.name}</div><div style="font-size:12px; color:#555; margin-top:2px;">收錄 ${featuredCount} 個精選站點</div>`);
+      polyline.on('mouseover', () => {
+        const base = getPolylineStyle(line.id, currentLine);
+        polyline.setStyle({ weight: base.weight + 2, opacity: Math.min(1, base.opacity + 0.2) });
+      });
+      polyline.on('mouseout', () => {
+        polyline.setStyle(getPolylineStyle(line.id, currentLine));
+      });
+
+      polylines[line.id] = polyline;
+    });
+
     mrtStations.forEach(st => {
       const color = getLineColor(st.lineId);
       const marker = L.circleMarker([st.lat, st.lng], { radius: 10, fillColor: color, color: "#fff", weight: 2, opacity: 1, fillOpacity: 0.9 }).addTo(map);
@@ -370,7 +445,7 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
       });
     }
 
-    lineSelect.addEventListener('change', (e) => { currentLine = e.target.value; currentStation = "ALL"; updateStationDropdown(currentLine); renderCards(); playLineAudio(currentLine); updateLedBanner(currentLine); });
+    lineSelect.addEventListener('change', (e) => { currentLine = e.target.value; currentStation = "ALL"; updateStationDropdown(currentLine); renderCards(); updateLinePolylines(currentLine); playLineAudio(currentLine); updateLedBanner(currentLine); });
     stationSelect.addEventListener('change', (e) => {
       currentStation = e.target.value; renderCards();
       if (currentStation !== "ALL") {
