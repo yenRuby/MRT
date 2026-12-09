@@ -460,6 +460,167 @@
       display: none;
     }
     .quiz-feedback.show { display: block; }
+    /* 手機版關卡下拉選單與虛擬按鍵（電腦版 > 768px 預設隱藏） */
+    .mobile-game-nav {
+      display: none;
+      max-width: 1080px;
+      width: 95%;
+      margin: 0.55rem auto;
+    }
+    .mobile-game-select {
+      width: 100%;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 2px solid #38bdf8;
+      border-radius: 10px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .touch-controls {
+      display: none;
+      margin-top: 0.65rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.2rem 0.25rem;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 48px);
+      grid-template-rows: repeat(2, 44px);
+      gap: 6px;
+    }
+    .dpad-spacer { pointer-events: none; }
+    .touch-btn {
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      border: 2px solid rgba(125, 211, 252, 0.45);
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.08s, background 0.08s, border-color 0.08s;
+    }
+    .dpad-btn { font-size: 1.15rem; }
+    .touch-btn.pressed,
+    .touch-btn:active {
+      transform: scale(0.93);
+      background: rgba(56, 189, 248, 0.42);
+      border-color: #7dd3fc;
+      color: #fff;
+    }
+    .action-btn {
+      flex-direction: column;
+      min-width: 112px;
+      height: 82px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 18px;
+      background: rgba(245, 158, 11, 0.25);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+      gap: 2px;
+    }
+    .action-btn.pressed,
+    .action-btn:active {
+      background: rgba(245, 158, 11, 0.55);
+      border-color: #fbbf24;
+      color: #fff;
+    }
+    .action-main { font-size: 1rem; line-height: 1.2; }
+    .action-sub { font-size: 0.7rem; opacity: 0.85; font-weight: normal; }
+
+    /* ================= 手機版 RWD (寬度 ≤ 768px) ================= */
+    @media (max-width: 768px) {
+      header {
+        padding: 0.55rem 0.8rem;
+        gap: 0.45rem;
+      }
+      .brand h1 { font-size: 1.05rem; letter-spacing: 0.5px; }
+      .brand p { display: none; }
+      .mobile-hide { display: none; }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.35rem;
+        flex-wrap: nowrap;
+      }
+      .ticket-badge {
+        padding: 0.26rem 0.55rem;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+      .quiz-earn-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+      .btn-outline {
+        padding: 0.28rem 0.55rem;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .game-nav { display: none; }
+      .mobile-game-nav { display: block; }
+
+      .arcade-cabinet {
+        width: 96%;
+        padding: 0.65rem;
+        margin: 0 auto 1rem;
+        border-radius: 14px;
+        border-width: 2px;
+      }
+      .hud-bar {
+        padding: 0.42rem 0.65rem;
+        margin-bottom: 0.5rem;
+        gap: 0.35rem;
+        flex-wrap: nowrap;
+      }
+      .hud-item { font-size: 0.75rem; white-space: nowrap; }
+      .hud-item span { font-size: 0.88rem; margin-left: 2px; }
+      #hudRightVal { font-size: 0.8rem !important; }
+
+      .song-progress-wrap { height: 6px; margin-bottom: 0.45rem; }
+      canvas { touch-action: none; }
+
+      .overlay-screen { padding: 0.65rem 0.8rem; overflow-y: auto; }
+      .overlay-screen h2 { font-size: 1.02rem; margin-bottom: 0.25rem; }
+      .overlay-screen p { font-size: 0.75rem; line-height: 1.35; margin-bottom: 0.55rem; }
+      .start-play-btn { padding: 0.48rem 1.25rem; font-size: 0.86rem; }
+      .ending-video-wrap { max-width: 175px; margin-bottom: 0.35rem; }
+      .ending-video-wrap video { max-height: 92px; }
+
+      .touch-controls { display: flex; }
+      .controls-hint { display: none; }
+
+      .fortune-panel { padding: 0.6rem 0.25rem; gap: 0.85rem; }
+      .gate-machine { padding: 1.1rem 1rem; gap: 0.55rem; }
+      .sensor-circle { width: 66px; height: 66px; font-size: 1.8rem; }
+      .gate-title { font-size: 1.05rem; }
+      .fortune-ticket { padding: 1rem 1.1rem; }
+
+      .escape-panel { padding: 0.8rem 0.3rem; gap: 0.75rem; }
+      .escape-preview { width: 105px; height: 105px; }
+      .escape-launch-btn { padding: 0.7rem 1.25rem; font-size: 0.92rem; }
+    }
   </style>
 </head>
 <body>
@@ -471,10 +632,10 @@
     </div>
 
     <div class="header-actions">
-      <div class="ticket-badge">🎟️ 遊玩機會：<span id="playCreditsText">1</span> 次</div>
-      <button class="quiz-earn-btn" id="openQuizBtn">💡 回答北捷冷知識賺次數 (+1)</button>
-      <button class="btn-outline" id="bgmToggleBtn">🔊 背景音樂：開</button>
-      <a href="index.html" class="btn-outline">← 返回捷運導覽</a>
+      <div class="ticket-badge">🎟️ <span class="mobile-hide">遊玩機會：</span><span id="playCreditsText">1</span> 次</div>
+      <button class="quiz-earn-btn" id="openQuizBtn">💡 <span class="mobile-hide">回答北捷冷知識</span>賺次數<span class="mobile-hide"> (+1)</span></button>
+      <button class="btn-outline" id="bgmToggleBtn">🔊 <span class="mobile-hide">背景音樂：</span>開</button>
+      <a href="index.html" class="btn-outline">← 返回<span class="mobile-hide">捷運導覽</span></a>
     </div>
   </header>
 
@@ -485,6 +646,17 @@
     <button class="mode-btn" data-mode="foodPatrol">3. 🚨 車廂內請勿飲食</button>
     <button class="mode-btn" data-mode="rhythmDance">4. 🎵 節奏遊戲</button>
     <button class="mode-btn" data-mode="mrtEscape">5. 👻 捷運逃生</button>
+  </div>
+
+  <!-- 手機版關卡下拉選單（≤ 768px 顯示） -->
+  <div class="mobile-game-nav">
+    <select class="mobile-game-select" id="mobileModeSelect" aria-label="選擇小遊戲關卡">
+      <option value="fortune">選擇關卡：1. 💳 捷運還是劫運</option>
+      <option value="seatRush">選擇關卡：2. 🏃‍♂️ 有位置快坐</option>
+      <option value="foodPatrol">選擇關卡：3. 🚨 車廂內請勿飲食</option>
+      <option value="rhythmDance">選擇關卡：4. 🎵 節奏遊戲</option>
+      <option value="mrtEscape">選擇關卡：5. 👻 捷運逃生</option>
+    </select>
   </div>
 
   <div class="arcade-cabinet" id="arcadeCabinet">
@@ -532,6 +704,22 @@
           <p id="overlayDesc"></p>
           <button class="start-play-btn" id="startBtn">▶ 消耗 1 次機會開始遊戲</button>
         </div>
+      </div>
+
+      <!-- 手機版虛擬觸控控制器（≤ 768px 顯示） -->
+      <div class="touch-controls" id="touchControls" aria-label="虛擬遊戲控制器">
+        <div class="dpad-grid">
+          <div class="dpad-spacer"></div>
+          <button type="button" class="touch-btn dpad-btn" data-key="ArrowUp" aria-label="上">▲</button>
+          <div class="dpad-spacer"></div>
+          <button type="button" class="touch-btn dpad-btn" data-key="ArrowLeft" aria-label="左">◀</button>
+          <button type="button" class="touch-btn dpad-btn" data-key="ArrowDown" aria-label="下">▼</button>
+          <button type="button" class="touch-btn dpad-btn" data-key="ArrowRight" aria-label="右">▶</button>
+        </div>
+        <button type="button" class="touch-btn action-btn" id="touchActionBtn" data-key=" " aria-label="確認與動作鍵">
+          <span class="action-main">⚡ 動作</span>
+          <span class="action-sub">空白鍵／確認</span>
+        </button>
       </div>
 
       <div class="controls-hint" id="controlsHint"></div>
@@ -744,7 +932,9 @@
     bgmBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       bgmUserEnabled = !bgmUserEnabled;
-      bgmBtn.textContent = bgmUserEnabled ? "🔊 背景音樂：開" : "🔇 背景音樂：關";
+      bgmBtn.innerHTML = bgmUserEnabled
+        ? '🔊 <span class="mobile-hide">背景音樂：</span>開'
+        : '🔇 <span class="mobile-hide">背景音樂：</span>關';
       syncLobbyBgm();
     });
 
@@ -867,41 +1057,139 @@
     });
     window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
-    canvas.addEventListener('mousedown', (e) => {
-      if (!gameRunning) return;
+    function getCanvasCoords(e) {
       const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-      pointerTarget = { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    let canvasDragging = false;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!gameRunning) return;
+      if (e.pointerType === 'touch') e.preventDefault();
+      const pos = getCanvasCoords(e);
+
+      if (currentMode === 'rhythmDance') {
+        if (pos.x >= 490) {
+          let bestIdx = 0;
+          let minDist = Infinity;
+          danceLanes.forEach((lane, idx) => {
+            const d = Math.abs(pos.x - lane.x);
+            if (d < minDist) { minDist = d; bestIdx = idx; }
+          });
+          const laneKeys = ['ArrowLeft', 'ArrowDown', 'ArrowUp', 'ArrowRight'];
+          handleDanceKeyDown({ key: laneKeys[bestIdx], preventDefault() {} });
+        }
+        return;
+      }
+
+      canvasDragging = true;
+      pointerTarget = pos;
       if (currentMode === 'foodPatrol') fireTicket();
     });
 
+    canvas.addEventListener('pointermove', (e) => {
+      if (!gameRunning || !canvasDragging) return;
+      if (currentMode === 'seatRush' || currentMode === 'foodPatrol') {
+        if (e.pointerType === 'touch') e.preventDefault();
+        pointerTarget = getCanvasCoords(e);
+      }
+    });
+
+    window.addEventListener('pointerup', () => { canvasDragging = false; });
+    window.addEventListener('pointercancel', () => { canvasDragging = false; });
+
+    // 手機版虛擬觸控按鍵綁定（支援多指同時按壓與不卡鍵）
+    const touchActivePointers = new Map();
+
+    function triggerVirtualKeyDown(keyName) {
+      const k = keyName.toLowerCase();
+      keys[k] = true;
+      pointerTarget = null;
+      if (!gameRunning) return;
+      if (currentMode === 'foodPatrol' && (keyName === ' ' || keyName === 'Space')) {
+        fireTicket();
+      } else if (currentMode === 'rhythmDance') {
+        handleDanceKeyDown({ key: keyName, preventDefault() {} });
+      }
+    }
+
+    function triggerVirtualKeyUp(keyName) {
+      keys[keyName.toLowerCase()] = false;
+    }
+
+    document.querySelectorAll('.touch-btn').forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const keyName = btn.getAttribute('data-key');
+        touchActivePointers.set(e.pointerId, { btn, keyName });
+        btn.classList.add('pressed');
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        triggerVirtualKeyDown(keyName);
+      });
+
+      const releasePointer = (e) => {
+        const active = touchActivePointers.get(e.pointerId);
+        if (!active) return;
+        touchActivePointers.delete(e.pointerId);
+        const stillHeld = Array.from(touchActivePointers.values()).some(v => v.btn === active.btn);
+        if (!stillHeld) {
+          active.btn.classList.remove('pressed');
+          triggerVirtualKeyUp(active.keyName);
+        }
+      };
+
+      btn.addEventListener('pointerup', releasePointer);
+      btn.addEventListener('pointercancel', releasePointer);
+    });
+
+    const mobileModeSelect = document.getElementById('mobileModeSelect');
+
+    function switchGameMode(mode) {
+      stopCurrentGame();
+      hideEndingVideo();
+      isInRhythmGameOrEnding = false;
+      syncLobbyBgm(); // 回到選擇分頁時持續播放 bgm.mp3
+
+      Object.keys(keys).forEach(k => { keys[k] = false; });
+      canvasDragging = false;
+      pointerTarget = null;
+
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+      });
+      if (mobileModeSelect) mobileModeSelect.value = mode;
+
+      document.getElementById('fortunePanel').classList.remove('active');
+      document.getElementById('escapePanel').classList.remove('active');
+      document.getElementById('canvasGameSection').style.display = 'none';
+      document.getElementById('songProgressWrap').classList.remove('show');
+
+      if (currentMode === 'fortune') {
+        document.getElementById('fortunePanel').classList.add('active');
+      } else if (currentMode === 'mrtEscape') {
+        document.getElementById('escapePanel').classList.add('active');
+      } else {
+        document.getElementById('canvasGameSection').style.display = 'block';
+        setupModeIntroScreen();
+      }
+    }
+
     document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        stopCurrentGame();
-        hideEndingVideo();
-        isInRhythmGameOrEnding = false;
-        syncLobbyBgm(); // 回到選擇分頁時持續播放 bgm.mp3
-
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentMode = btn.getAttribute('data-mode');
-
-        document.getElementById('fortunePanel').classList.remove('active');
-        document.getElementById('escapePanel').classList.remove('active');
-        document.getElementById('canvasGameSection').style.display = 'none';
-        document.getElementById('songProgressWrap').classList.remove('show');
-
-        if (currentMode === 'fortune') {
-          document.getElementById('fortunePanel').classList.add('active');
-        } else if (currentMode === 'mrtEscape') {
-          document.getElementById('escapePanel').classList.add('active');
-        } else {
-          document.getElementById('canvasGameSection').style.display = 'block';
-          setupModeIntroScreen();
-        }
+        switchGameMode(btn.getAttribute('data-mode'));
       });
     });
+
+    if (mobileModeSelect) {
+      mobileModeSelect.addEventListener('change', (e) => {
+        switchGameMode(e.target.value);
+      });
+    }
 
     function setupModeIntroScreen() {
       const overlay = document.getElementById('gameOverlay');
