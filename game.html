@@ -743,7 +743,7 @@
         末班車已駛離，你在停電的捷運地下迷宮中被怪人追逐！<br>
         怪物越靠近你，背景追逐音效就會<b>越大聲</b>！請在滿版 3D 視角下收集 <b>5 張悠遊卡</b>並逃向綠色出口閘門！
       </p>
-      <button class="escape-launch-btn" id="launchEscapeBtn">▶ 消耗 1 次機會進入全螢幕逃生 (nextbot.html)</button>
+      <button class="escape-launch-btn" id="launchEscapeBtn">▶ 消耗 1 次機會進入全螢幕逃生</button>
       <div style="font-size:0.86rem; color:#94a3b8;">
         <div class="desktop-hint">
           操控方式：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ｜ 移動滑鼠轉視角 ｜ <kbd>Shift</kbd> 衝刺 ｜ <kbd>Q</kbd> 暫停設定
@@ -778,7 +778,7 @@
     // ================= 1. 遊玩次數（代幣）與北捷知識問答系統 =================
     // 使用 localStorage 儲存，跳轉到 nextbot.html 再回來也能保留累計次數
     let playCredits = parseInt(localStorage.getItem('mrtPlayCredits') || '1', 10);
-    if (isNaN(playCredits) || playCredits < 0) playCredits = 1;
+    if (isNaN(playCredits) || playCredits < 1) playCredits = 1;
 
     function updateCreditsUI() {
       document.getElementById('playCreditsText').textContent = playCredits;
