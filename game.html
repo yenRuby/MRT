@@ -621,6 +621,14 @@
       .escape-preview { width: 105px; height: 105px; }
       .escape-launch-btn { padding: 0.7rem 1.25rem; font-size: 0.92rem; }
     }
+
+    /* 依裝置輸入方式自動切換第五關操作提示（預設為觸控/手機，滑鼠精密指標裝置顯示電腦版） */
+    .desktop-hint { display: none; }
+    .mobile-hint { display: block; }
+    @media (hover: hover) and (pointer: fine) {
+      .desktop-hint { display: block; }
+      .mobile-hint { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -737,7 +745,12 @@
       </p>
       <button class="escape-launch-btn" id="launchEscapeBtn">▶ 消耗 1 次機會進入全螢幕逃生 (nextbot.html)</button>
       <div style="font-size:0.86rem; color:#94a3b8;">
-        操控方式：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ｜ 移動滑鼠轉視角 ｜ 按住 <kbd>Shift</kbd> 衝刺
+        <div class="desktop-hint">
+          操控方式：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ｜ 移動滑鼠轉視角 ｜ <kbd>Shift</kbd> 衝刺 ｜ <kbd>Q</kbd> 暫停設定
+        </div>
+        <div class="mobile-hint">
+          操控方式：左下虛擬方向鍵移動 ｜ 右下衝刺鍵加速 ｜ 單指滑動畫面轉視角 ｜ 點擊「⚙ 暫停」設定
+        </div>
       </div>
     </div>
   </div>
