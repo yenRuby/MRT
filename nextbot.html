@@ -419,17 +419,32 @@
     .start-btn:hover { transform: scale(1.06); }
 
     .controls-guide {
-      margin-top: 1rem;
+      margin-top: 1.25rem;
       font-size: 0.88rem;
       color: #94a3b8;
+      line-height: 1.9;
+      padding: 0 0.5rem;
     }
     kbd {
+      display: inline-block;
+      margin: 2px 2px;
       background: #0f172a;
       border: 1px solid #64748b;
       padding: 2px 7px;
       border-radius: 5px;
       color: #fbbf24;
       font-weight: bold;
+    }
+    .desktop-guide { display: none; }
+    .mobile-guide {
+      display: block;
+      margin-top: 0.5rem;
+      line-height: 1.65;
+      opacity: 0.9;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .desktop-guide { display: block; }
+      .mobile-guide { display: none; }
     }
   </style>
 </head>
@@ -531,8 +546,12 @@
     <button class="start-btn" id="startBtn">▶ 進入捷運站逃亡</button>
 
     <div class="controls-guide">
-      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ｜ <kbd>移動滑鼠</kbd>轉視角 ｜ <kbd>Shift</kbd> 衝刺 ｜ <kbd>Q</kbd> 暫停設定<br>
-      <span style="opacity:0.85;">📱 手機版使用方向鍵移動、衝刺鍵加速，單指滑動畫面轉動視角</span>
+      <div class="desktop-guide">
+        <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ｜ <kbd>移動滑鼠</kbd> 轉視角 ｜ <kbd>Shift</kbd> 衝刺 ｜ <kbd>Q</kbd> 暫停設定
+      </div>
+      <div class="mobile-guide">
+        📱 手機版使用左下方向鍵移動、右下衝刺鍵加速，單指滑動畫面轉動視角
+      </div>
     </div>
   </div>
 

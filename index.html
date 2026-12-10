@@ -20,7 +20,7 @@ header {
 .logo { min-width: 0; }
 .logo h1 { font-size: 1.6rem; letter-spacing: 1px; }
 .logo p { font-size: 0.9rem; opacity: 0.85; }
-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 1.2rem; white-space: nowrap; }
+nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 0.9rem; white-space: nowrap; }
 nav a { color: white; text-decoration: none; font-weight: bold; transition: opacity 0.2s; }
 nav a:hover { opacity: 0.8; }
 .nav-game-btn {
@@ -123,8 +123,9 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
   .header-content {
     position: relative;
     flex-wrap: wrap;
+    justify-content: flex-start;
     align-items: flex-start;
-    gap: 0.65rem 1.6rem;
+    gap: 0.65rem 1rem;
   }
   .logo { width: 100%; }
   .logo h1 {
@@ -190,7 +191,6 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-content">
       <div class="logo">
@@ -488,5 +488,11 @@ select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6
     document.getElementById('closeModalBtn').addEventListener('click', () => detailModal.classList.remove('show'));
     detailModal.addEventListener('click', (e) => { if (e.target === detailModal) detailModal.classList.remove('show'); });
   </script>
+  <footer style="background: #1e293b; color: #94a3b8; text-align: center; padding: 1.2rem 1rem; margin-top: 2.5rem; font-size: 0.82rem; line-height: 1.6;">
+    <p>🚇 台北捷運深度遊｜本網站僅供個人網頁開發學習與作品展示使用，無任何商業營利用途。</p>
+    <p style="font-size: 0.76rem; color: #64748b; margin-top: 4px;">
+      網站內使用之捷運路線資訊、景點照片、音樂與迷因素材版權均歸原權利人所有；地圖底圖由 Esri 提供。
+    </p>
+  </footer>
 </body>
 </html>

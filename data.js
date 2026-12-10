@@ -128,7 +128,7 @@ const mrtStations = [
     description: "出站即見建於 1884 年的北門（承恩門），是台北府城五大城門中唯一完整保留清代原貌的閩南式碉堡城門。周邊宛如露天建築博物館，步行 5 分鐘內可一次收集日治時期的台北郵局、總督府交通局鐵道部園區與撫臺街洋樓；往北跨進大稻埕與迪化街，還能品嚐慈聖宮廟口排骨湯與永樂市場旗魚米粉等老台北經典早午餐。",
     stationFeature: "北門站本身就是一座「地下考古博物館」！當年施工開挖時意外發現清代劉銘傳時期興建的「臺北機器局」遺構與古牆基，北捷乾脆將 B1 連通層地板改造成透明玻璃展示坑，原汁原味展出血汗挖出的古磚牆、排水管與清代日用品，讓乘客每天低頭走過就能與一百多年前的台北城對望。",
     tags: ["#地下考古現場", "#清代機器局遺址", "#台北西區門戶","古蹟控必訪"],
-    image: "https://www.phototravel.tw/wp-content/uploads/2022/06/DSC_0976-1536x1024.jpg",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQP4cbyOv7-ikL_qXalOjxT9EbysU_pvNp81LIxlZkPoZWvbQ9DXOfKXGL&s=10",
     imageSource: "PHOTOTRAVEL.tw"
   },
   {
